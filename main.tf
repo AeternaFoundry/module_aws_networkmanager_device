@@ -27,5 +27,14 @@ resource "aws_networkmanager_device" "networkmanager_devices" {
       longitude = location.value.longitude
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

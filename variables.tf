@@ -19,6 +19,10 @@ Optional:
         - address (optional)
         - latitude (optional)
         - longitude (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -39,6 +43,11 @@ EOT
       address   = optional(string)
       latitude  = optional(string)
       longitude = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
